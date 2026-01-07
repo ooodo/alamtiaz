@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="امتياز Wi-Fi - بطاقات شبكة إنترنت سريعة وموثوقة">
+    <title>امتياز Wi-Fi | الصفحة الرئيسية</title>
+    
+    <!-- مكتبة Bootstrap 5 RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- خطوط جوجل (Cairo) لمظهر عربي احترافي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- مكتبة الخرائط Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+    <style>
+        :root {
+            --primary-color: #0d6efd; /* أزرق للثقة */
+            --secondary-color: #198754; /* أخضر للنجاح */
+            --dark-bg: #212529;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Product Cards */
+        .card-product {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .card-product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-header-custom {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        /* Features Icons */
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Map Section */
+        #map {
+            height: 450px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Section */
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            margin-left: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Comparison Table */
+        .table-custom th {
+            background-color: var(--dark-bg);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-wifi me-2"></i> امتياز Wi-Fi</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#home">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">المميزات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">الباقات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#map-section">التغطية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">الأسئلة الشائعة</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">اتصل بنا</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#products" class="btn btn-primary rounded-pill px-4">أطلب الآن</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section d-flex align-items-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">إنترنت سريع.. أينما كنت</h1>
+            <p class="lead mb-5 fs-4">احصل على بطاقات امتياز Wi-Fi واستمتع بتغطية واسعة وسرعة فائقة في (الشركة، الجفينة) والمناطق المجاورة.</p>
+            <a href="#products" class="btn btn-success hero-btn"><i class="fas fa-shopping-cart ms-2"></i> تصفح الباقات</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-white">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-5 text-primary">لماذا تختار امتياز Wi-Fi؟</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <i class="fas fa-tachometer-alt feature-icon"></i>
+                    <h4>سرعة فائقة</h4>
+                    <p class="text-muted">استمتع بسرعات تحميل وتصفح عالية بدون انقطاع.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <i class="fas fa-map-marked-alt feature-icon"></i>
+                    <h4>تغطية واسعة</h4>
+                    <p class="text-muted">شبكتنا تغطي مناطق حيوية وتتوسع باستمرار لتصل إليك.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <i class="fas fa-headset feature-icon"></i>
+                    <h4>دعم فني متواصل</h4>
+                    <p class="text-muted">فريق دعم جاهز لخدمتك عبر الواتساب والدردشة المباشرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">باقات الكروت المتوفرة</h2>
+            <div class="row">
+                <!-- Card 1 -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card card-product h-100 text-center">
+                        <div class="card-header-custom bg-info">الأساسية</div>
+                        <div class="card-body">
+                            <div class="price-tag my-3">100 ريال</div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-success ms-2"></i>البيانات: <strong>500 ميجابايت</strong></li>
+                                <li class="mb-2"><i class="fas fa-clock text-primary ms-2"></i>الصلاحية: <strong>3 أيام</strong></li>
+                                <li class="mb-2"><i class="fas fa-hourglass-half text-warning ms-2"></i>الاستخدام المفتوح: <strong>3 ساعات/يوم</strong></li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100 rounded-pill" onclick="addToCart('بطاقة 100 ريال', 100)">شراء الآن</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card card-product h-100 text-center">
+                        <div class="card-header-custom bg-success">المتقدمة</div>
+                        <div class="card-body">
+                            <div class="price-tag my-3">200 ريال</div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-success ms-2"></i>البيانات: <strong>1 جيجابايت</strong></li>
+                                <li class="mb-2"><i class="fas fa-clock text-primary ms-2"></i>الصلاحية: <strong>6 أيام</strong></li>
+                                <li class="mb-2"><i class="fas fa-hourglass-half text-warning ms-2"></i>الاستخدام المفتوح: <strong>6 ساعات/يوم</strong></li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100 rounded-pill" onclick="addToCart('بطاقة 200 ريال', 200)">شراء الآن</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card card-product h-100 text-center">
+                        <div class="card-header-custom bg-primary">المحترفة</div>
+                        <div class="card-body">
+                            <div class="price-tag my-3">300 ريال</div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-success ms-2"></i>البيانات: <strong>2 جيجابايت</strong></li>
+                                <li class="mb-2"><i class="fas fa-clock text-primary ms-2"></i>الصلاحية: <strong>9 أيام</strong></li>
+                                <li class="mb-2"><i class="fas fa-hourglass-half text-warning ms-2"></i>الاستخدام المفتوح: <strong>9 ساعات/يوم</strong></li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100 rounded-pill" onclick="addToCart('بطاقة 300 ريال', 300)">شراء الآن</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card card-product h-100 text-center">
+                        <div class="card-header-custom bg-dark">الذهبية</div>
+                        <div class="card-body">
+                            <div class="price-tag my-3">400 ريال</div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-success ms-2"></i>البيانات: <strong>3 جيجابايت</strong></li>
+                                <li class="mb-2"><i class="fas fa-clock text-primary ms-2"></i>الصلاحية: <strong>12 يوم</strong></li>
+                                <li class="mb-2"><i class="fas fa-hourglass-half text-warning ms-2"></i>الاستخدام المفتوح: <strong>12 ساعة/يوم</strong></li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100 rounded-pill" onclick="addToCart('بطاقة 400 ريال', 400)">شراء الآن</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="mt-5">
+                <h3 class="text-center mb-4">مقارنة سريعة للباقات</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-custom text-center bg-white shadow-sm">
+                        <thead>
+                            <tr>
+                                <th>الباقة</th>
+                                <th>البيانات</th>
+                                <th>الصلاحية</th>
+                                <th>الاستخدام المفتوح (يومياً)</th>
+                                <th>السعر</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>الأساسية</td><td>500 MB</td><td>3 أيام</td><td>3 ساعات</td><td>100 ريال</td></tr>
+                            <tr><td>المتقدمة</td><td>1 GB</td><td>6 أيام</td><td>6 ساعات</td><td>200 ريال</td></tr>
+                            <tr><td>المحترفة</td><td>2 GB</td><td>9 أيام</td><td>9 ساعات</td><td>300 ريال</td></tr>
+                            <tr><td>الذهبية</td><td>3 GB</td><td>12 يوم</td><td>12 ساعة</td><td>400 ريال</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map-section" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">خريطة التغطية ونقاط البيع</h2>
+            <p class="text-center mb-4">تصفح الخريطة لمعرفة المناطق المغطاة ونقاط البيع القريبة منك في الشركة والجفينة.</p>
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="map"></div>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-info text-white" onclick="locateUser()"><i class="fas fa-location-arrow ms-2"></i> حدد موقعي الحالي</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">الأسئلة الشائعة</h2>
+            <div class="accordion shadow-sm" id="accordionFAQ">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            كيف يمكنني استخدام بطاقة Wi-Fi؟
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            بعد شراء البطاقة، قم بالاتصال بشبكة "امتياز Wi-Fi"، ستظهر لك صفحة الدخول، أدخل اسم المستخدم وكلمة المرور الموجودة على الكرت.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            ما هي فترة الصلاحية لكل كرت؟
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            تختلف الصلاحية حسب الفئة: 3 أيام لكرت 100 ريال، وتصل حتى 12 يوم لكرت 400 ريال.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            كيف أجد أقرب نقطة بيع؟
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            يمكنك استخدام خريطة التغطية أعلاه لرؤية المتاجر القريبة، أو التواصل معنا عبر الواتساب لإرشادك.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">تواصل معنا</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="ms-3">
+                            <h5 class="mb-1">واتساب (اليمن)</h5>
+                            <a href="https://wa.me/967774722964" class="text-decoration-none text-dark" target="_blank">+967 774 722 964</a>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="ms-3">
+                            <h5 class="mb-1">البريد الإلكتروني</h5>
+                            <a href="mailto:tariq.def@gmail.com" class="text-decoration-none text-dark">tariq.def@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle ms-2"></i> فريق الدعم متاح 24/7 للرد على استفساراتكم.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <form class="p-4 shadow-sm border rounded">
+                        <div class="mb-3">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" placeholder="أدخل اسمك">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" placeholder="أدخل رقم هاتفك">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الرسالة</label>
+                            <textarea class="form-control" rows="4" placeholder="كيف يمكننا مساعدتك؟"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal (Simulation) -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title">إتمام الشراء</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 id="modalProductTitle" class="fw-bold mb-3"></h6>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">اختر وسيلة الدفع</label>
+                            <select class="form-select mb-3">
+                                <option>بطاقة ائتمان / مدى</option>
+                                <option>PayPal</option>
+                                <option>الدفع عند الاستلام (COD)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">البريد الإلكتروني (لاستلام الفاتورة)</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="text-center text-muted small mb-3">
+                            <i class="fas fa-lock"></i> جميع المعاملات مشفرة وآمنة SSL
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-success" onclick="processPayment()">تأكيد الدفع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">امتياز Wi-Fi</h5>
+                    <p class="small text-muted">شبكة الإنترنت الرائدة في تقديم خدمات واي فاي سريعة وموثوقة.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="https://wa.me/967774722964"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">النشرة البريدية</h5>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="البريد الإلكتروني" aria-label="Recipient's username" aria-describedby="button-addon2">
+                        <button class="btn btn-primary" type="button" id="button-addon2">اشتراك</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center small">
+                &copy; 2024 امتياز Wi-Fi. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    <script>
+        // تهيئة الخريطة (مركزة بشكل تقريبي على اليمن - مأرب كمثال لمناطق الجفينة والشركة)
+        var map = L.map('map').setView([15.474, 45.322], 13); // إحداثيات تقريبية لمأرب
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // إضافة علامات التغطية
+        var locations = [
+            { name: "منطقة الشركة", lat: 15.470, lng: 45.320 },
+            { name: "منطقة الجفينة", lat: 15.480, lng: 45.330 },
+            { name: "نقطة بيع - المتجر الرئيسي", lat: 15.475, lng: 45.325 }
+        ];
+
+        locations.forEach(function(loc) {
+            L.marker([loc.lat, loc.lng]).addTo(map)
+                .bindPopup('<b>' + loc.name + '</b><br>تغطية ممتازة / متوفر كروت').openPopup();
+        });
+
+        // وظيفة تحديد الموقع
+        function locateUser() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var lat = position.coords.latitude;
+                    var lng = position.coords.longitude;
+                    map.setView([lat, lng], 15);
+                    L.marker([lat, lng]).addTo(map).bindPopup("أنت هنا").openPopup();
+                });
+            } else {
+                alert("الخدمة غير مدعومة في متصفحك");
+            }
+        }
+
+        // سلة المشتريات ومحاكاة الدفع
+        var selectedProduct = "";
+        var selectedPrice = 0;
+        var paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+
+        function addToCart(productName, price) {
+            selectedProduct = productName;
+            selectedPrice = price;
+            document.getElementById('modalProductTitle').innerText = "شراء: " + productName + " (" + price + " ريال)";
+            paymentModal.show();
+        }
+
+        function processPayment() {
+            // محاكاة عملية الدفع وإرسال الفاتورة
+            paymentModal.hide();
+            
+            // إنشاء رقم فاتورة عشوائي
+            const invoiceId = Math.floor(Math.random() * 1000000);
+            
+            alert(`تمت عملية الشراء بنجاح!\n\nالمنتج: ${selectedProduct}\nرقم الفاتورة: #${invoiceId}\n\nتم إرسال الفاتورة وتفاصيل الكرت إلى بريدك الإلكتروني.`);
+        }
+    </script>
+</body>
+</html>
